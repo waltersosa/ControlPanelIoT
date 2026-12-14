@@ -30,3 +30,10 @@ Abre `http://127.0.0.1:5173/asistente` en ese mismo equipo. Usa la clave SSH de 
 
 ## Operación
 Registro del servidor y PID en `~/iot-assistant-oracle/` de la cuenta que lo ejecuta. Comprueba el PID y que corresponda a este servidor antes de detenerlo. No se cambia el plan de Oracle ni se crean instancias. Para una etapa con telemetría real, separar credenciales del código y conectar el backend en modo de solo lectura a un broker autenticado, antes de habilitar cualquier acceso adicional.
+
+## Plan y estado del piloto (14 de diciembre de 2026)
+1. **Integración:** implementada en la rama `oracle/iot-assistant-demo`, sin modificar `main`. La demo es de solo lectura y usa tres escenarios simulados.
+2. **Pruebas locales:** compilar el frontend y ejecutar las pruebas del servidor. Ambas comprobaciones pasaron.
+3. **Despliegue:** Oracle Run Command terminó con código 0 al desplegar `303e628f8d3d3fbb8e24a689582e1992661af3d0`. El chequeo confirmó la página, el estado `ready: true` y una respuesta real de `qwen3.5:9b` en español: el ESP32 simulado llevaba 210 segundos sin reportar y el asistente recomendó revisar la conexión y el estado del dispositivo. Código de comprobación: `IOT_ORACLE_SMOKE_OK`.
+4. **Acceso privado:** confirmado que la página y Ollama escuchan solo en loopback. Desde el equipo cliente, el puerto SSH agotó el tiempo de espera; el acceso por túnel y la prueba desde el navegador del usuario quedan pendientes. No se abrieron puertos nuevos para el panel ni el modelo.
+5. **Siguiente fase, fuera de este piloto:** una vez verificado el acceso privado, conectar primero un ESP32 de prueba a un MQTT autenticado y validar lectura, pérdida y recuperación de telemetría sin publicar comandos. Este despliegue no utilizó un ESP32 físico.
