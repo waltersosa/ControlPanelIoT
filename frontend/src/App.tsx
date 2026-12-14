@@ -5,6 +5,8 @@ import { DeviceGrid } from './components/devices/DeviceGrid';
 import { DeviceGuide } from './components/guide/DeviceGuide';
 import { TerminalIDE } from './components/terminal/TerminalIDE';
 
+import { IoTAssistant } from './components/assistant/IoTAssistant';
+
 function Root() {
   const [isDarkMode, setIsDarkMode] = useState(false);
   const [showTerminal, setShowTerminal] = useState(false);
@@ -21,6 +23,7 @@ function Root() {
 }
 
 const router = createBrowserRouter([
+  { path: "/asistente", element: <IoTAssistant /> },
   {
     path: "/",
     element: <Root />,

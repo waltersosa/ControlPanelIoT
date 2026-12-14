@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { Navbar } from '../components/navigation/Navbar';
 import { Terminal } from '../components/terminal/Terminal';
 import { config } from '../config';
@@ -51,6 +52,7 @@ export const MainLayout: React.FC<MainLayoutProps> = ({
           onToggleTerminal={toggleTerminal}
         />
         <main className="container mx-auto px-4 py-8">
+          <Link to="/asistente" className="mb-5 inline-flex rounded-lg border border-cyan-700 px-3 py-2 text-sm font-semibold text-cyan-200 hover:bg-cyan-950">Asistente IoT · Demo</Link>
           {children}
         </main>
         {showTerminal && <Terminal />}
